@@ -1,0 +1,29 @@
+{
+  "name": "hospital-management-saas",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "db:generate": "cd apps/backend && bun prisma generate",
+    "db:migrate": "cd apps/backend && bun prisma migrate dev",
+    "db:push": "cd apps/backend && bun prisma db push",
+    "db:seed": "cd apps/backend && bun run db:seed",
+    "db:studio": "cd apps/backend && bun prisma studio"
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5",
+    "turbo": "^1.12.4",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
